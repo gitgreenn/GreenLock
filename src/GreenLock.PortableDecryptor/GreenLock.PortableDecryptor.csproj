@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GreenLock.Core\GreenLock.Core.csproj" />
+    <ProjectReference Include="..\GreenLock.Crypto\GreenLock.Crypto.csproj" />
+    <ProjectReference Include="..\GreenLock.Format\GreenLock.Format.csproj" />
+    <ProjectReference Include="..\GreenLock.Storage\GreenLock.Storage.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyTitle>Green Lock Standalone Portable Decryptor</AssemblyTitle>
+    <Description>Zero-dependency standalone decryptor for Green Lock .glk and .glkfolder encrypted data.</Description>
+    <ApplicationIcon>..\GreenLock.UI\Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

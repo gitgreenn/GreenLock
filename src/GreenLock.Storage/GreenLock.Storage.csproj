@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GreenLock.Core\GreenLock.Core.csproj" />
+    <ProjectReference Include="..\GreenLock.Crypto\GreenLock.Crypto.csproj" />
+    <ProjectReference Include="..\GreenLock.Format\GreenLock.Format.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

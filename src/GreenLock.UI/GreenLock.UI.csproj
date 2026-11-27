@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GreenLock.Core\GreenLock.Core.csproj" />
+    <ProjectReference Include="..\GreenLock.Crypto\GreenLock.Crypto.csproj" />
+    <ProjectReference Include="..\GreenLock.Format\GreenLock.Format.csproj" />
+    <ProjectReference Include="..\GreenLock.Storage\GreenLock.Storage.csproj" />
+    <ProjectReference Include="..\GreenLock.Application\GreenLock.Application.csproj" />
+    <ProjectReference Include="..\GreenLock.PortableDecryptor\GreenLock.PortableDecryptor.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationTitle>Green Lock</ApplicationTitle>
+    <Description>Windows File and Folder Encryption Suite</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\file.ico" />
+  </ItemGroup>
+
+</Project>

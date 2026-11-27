@@ -1,0 +1,417 @@
+﻿<Window x:Class="GreenLock.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:GreenLock.UI.ViewModels"
+        xmlns:common="clr-namespace:GreenLock.UI.Common"
+        Title="Green Lock"
+        Icon="Assets/app.ico"
+        Width="900" Height="800"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="#0F172A">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="36"
+                      ResizeBorderThickness="6"
+                      CornerRadius="0"
+                      GlassFrameThickness="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+        <!-- DataTemplate: Dashboard (Home) -->
+        <DataTemplate DataType="{x:Type vm:MainViewModel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Dashboard" FontSize="20" FontWeight="Bold" Margin="0,0,0,2" />
+                    <TextBlock Text="Fast, secure file and folder encryption." Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,0,0,18" />
+
+                    <!-- Quick Action Cards (Responsive Proportional Columns) -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Card 1: Encrypt -->
+                        <Border Grid.Column="0" Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="🔒" FontSize="24" Margin="0,0,0,8" />
+                                <TextBlock Text="Encrypt" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <TextBlock Text="Protect files or entire folders with a password." Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                <Button Content="Encrypt Files" Style="{StaticResource PrimaryBtn}" Command="{Binding NavigateCommand}" CommandParameter="Encrypt" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card 2: Decrypt -->
+                        <Border Grid.Column="2" Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="🔓" FontSize="24" Margin="0,0,0,8" />
+                                <TextBlock Text="Decrypt" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <TextBlock Text="Restore your encrypted files and folder vaults." Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                <Button Content="Decrypt Files" Style="{StaticResource SecondaryBtn}" Command="{Binding NavigateCommand}" CommandParameter="Decrypt" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Recent Activity with Visible, Proportional Header Bar -->
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="Recent Activity" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+
+                            <!-- Table Column Header -->
+                            <Border Background="{StaticResource HeaderBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="12,8" CornerRadius="4,4,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2.5*" />
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="1.5*" />
+                                        <ColumnDefinition Width="3*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="NAME" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="1" Text="ACTION" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="2" Text="DATE (UTC)" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="3" Text="DETAILS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Table Rows -->
+                            <ItemsControl ItemsSource="{Binding RecentOperations}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="2.5*" />
+                                                    <ColumnDefinition Width="1.2*" />
+                                                    <ColumnDefinition Width="1.5*" />
+                                                    <ColumnDefinition Width="3*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding ItemName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{Binding OperationType}" Foreground="{StaticResource PrimaryGreenBrush}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Timestamp, StringFormat='yyyy-MM-dd HH:mm'}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Summary}" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Text="No recent activity in this session." Foreground="{StaticResource TextMutedBrush}" FontStyle="Italic" Margin="12,12,0,4">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RecentOperations.Count}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- DataTemplate: Encrypt View -->
+        <DataTemplate DataType="{x:Type vm:EncryptViewModel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,16">
+                <StackPanel>
+                    <TextBlock Text="Encrypt" FontSize="19" FontWeight="Bold" Margin="0,0,0,2" />
+                    <TextBlock Text="Select files or folders and set a password." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,10" />
+
+                    <!-- Selection Card -->
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,10"
+                            common:DragDropHelper.EnableFileDrop="True">
+                        <StackPanel>
+                            <WrapPanel Margin="0,0,0,8">
+                                <Button Content="+ Add Files" Style="{StaticResource PrimaryBtn}" Command="{Binding AddFilesCommand}" Padding="12,6" Margin="0,0,8,0" />
+                                <Button Content="+ Add Folder" Style="{StaticResource SecondaryBtn}" Command="{Binding AddFolderCommand}" Padding="12,6" Margin="0,0,8,0" />
+                                <Button Content="Clear" Style="{StaticResource SecondaryBtn}" Command="{Binding ClearAllCommand}" Padding="12,6" Margin="0,0,0,0" />
+                            </WrapPanel>
+
+                            <!-- Table Header for Items List -->
+                            <Border Background="{StaticResource HeaderBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1,1,1,0" Padding="10,6" CornerRadius="6,6,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="28" />
+                                        <ColumnDefinition Width="4*" />
+                                        <ColumnDefinition Width="1.5*" />
+                                        <ColumnDefinition Width="65" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="#" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="1" Text="NAME" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="2" Text="SIZE" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" />
+                                    <TextBlock Grid.Column="3" Text="ACTION" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Items List (increased height for spacious view) -->
+                            <ListBox ItemsSource="{Binding Items}" Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" Height="210" Margin="0,0,0,6"
+                                     common:DragDropHelper.EnableFileDrop="True">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="28" />
+                                                <ColumnDefinition Width="4*" />
+                                                <ColumnDefinition Width="1.5*" />
+                                                <ColumnDefinition Width="65" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding IconKind}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" ToolTip="{Binding FullPath}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding FormattedSize}" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+                                            <Button Grid.Column="3" Content="Remove" Style="{StaticResource DangerBtn}" FontSize="11" Padding="6,2"
+                                                    Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <TextBlock Text="Drag and drop or use the buttons above to select items." Foreground="{StaticResource TextMutedBrush}" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Credentials & Options Card -->
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,10"
+                            common:DragDropHelper.EnableFileDrop="True">
+                        <StackPanel>
+                            <TextBlock Text="Password" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Password" Margin="0,0,0,4" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                    <PasswordBox common:PasswordBoxHelper.BindPassword="True" common:PasswordBoxHelper.BoundPassword="{Binding Password, UpdateSourceTrigger=PropertyChanged}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                        <TextBlock Text="Strength: " FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                        <TextBlock Text="{Binding PasswordStrengthText}" FontSize="11" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Confirm Password" Margin="0,0,0,4" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                    <PasswordBox common:PasswordBoxHelper.BindPassword="True" common:PasswordBoxHelper.BoundPassword="{Binding ConfirmPassword, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <WrapPanel Margin="0,2,0,0">
+                                <CheckBox Content="Hide filenames and folder structure" IsChecked="{Binding IsPrivacyMode}" Margin="0,0,24,0" VerticalAlignment="Center" />
+                                <CheckBox Content="Delete original files after encryption" IsChecked="{Binding ReplaceSource}" VerticalAlignment="Center" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Progress Bar -->
+                    <ProgressBar Value="{Binding ProgressValue}" Maximum="100" Height="4" Margin="0,0,0,8" />
+
+                    <!-- Bottom Action Bar (Status on Left, Buttons on Right) -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Cancel" Style="{StaticResource SecondaryBtn}" Command="{Binding CancelCommand}" Margin="0,0,8,0" Padding="16,8" />
+                            <Button Content="Encrypt" Style="{StaticResource PrimaryBtn}" Command="{Binding StartEncryptCommand}" Padding="20,8" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- DataTemplate: Decrypt View -->
+        <DataTemplate DataType="{x:Type vm:DecryptViewModel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,16">
+                <StackPanel>
+                    <TextBlock Text="Decrypt" FontSize="19" FontWeight="Bold" Margin="0,0,0,2" />
+                    <TextBlock Text="Select an encrypted file or folder vault." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,10" />
+
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,10"
+                            common:DragDropHelper.EnableFileDrop="True">
+                        <StackPanel>
+                            <TextBlock Text="Source" Margin="0,0,0,4" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Text="{Binding SourcePath, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Grid.Column="2" Content="Browse File" Style="{StaticResource SecondaryBtn}" Command="{Binding BrowseSourceFileCommand}" Padding="12,6" />
+                                <Button Grid.Column="4" Content="Browse Folder" Style="{StaticResource SecondaryBtn}" Command="{Binding BrowseSourceFolderCommand}" Padding="12,6" />
+                            </Grid>
+
+                            <TextBlock Text="Output Folder" Margin="0,0,0,4" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" Text="{Binding DestinationPath, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Grid.Column="2" Content="Browse..." Style="{StaticResource SecondaryBtn}" Command="{Binding BrowseDestinationCommand}" Padding="12,6" />
+                            </Grid>
+
+                            <TextBlock Text="Password" Margin="0,0,0,4" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                            <PasswordBox common:PasswordBoxHelper.BindPassword="True" common:PasswordBoxHelper.BoundPassword="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+
+                            <CheckBox Content="Delete encrypted file after decryption" IsChecked="{Binding ReplaceSource}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Progress Bar -->
+                    <ProgressBar Value="{Binding ProgressValue}" Maximum="100" Height="4" Margin="0,0,0,8" />
+
+                    <!-- Bottom Action Bar (Status on Left, Buttons on Right) -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="{Binding StatusMessage}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Cancel" Style="{StaticResource SecondaryBtn}" Command="{Binding CancelCommand}" Margin="0,0,8,0" Padding="16,8" />
+                            <Button Content="Decrypt" Style="{StaticResource PrimaryBtn}" Command="{Binding StartDecryptCommand}" Padding="20,8" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- DataTemplate: Settings View -->
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Settings" FontSize="20" FontWeight="Bold" Margin="0,0,0,2" />
+                    <TextBlock Text="Configure application preferences." Foreground="{StaticResource TextMutedBrush}" FontSize="13" Margin="0,0,0,16" />
+
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Windows Explorer Integration" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <TextBlock Text="Right-click context menu options to encrypt and decrypt files or folders directly in File Explorer." Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,0,0,10" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <Button Content="Active" Style="{StaticResource PrimaryBtn}" Command="{Binding RegisterContextMenuCommand}" Padding="24,8" Margin="0,0,10,0" />
+                                <Button Content="Deactive" Style="{StaticResource SecondaryBtn}" Command="{Binding UnregisterContextMenuCommand}" Padding="24,8" Margin="0,0,16,0" />
+                                <Border Background="{StaticResource InputBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,6" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Current: " Foreground="{StaticResource TextMutedBrush}" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding ContextMenuStatusText}" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource PrimaryGreenBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsContextMenuRegistered}" Value="False">
+                                                            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <TextBlock Text="Activity Log" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <Button Content="Clear Activity Log" Style="{StaticResource SecondaryBtn}" Command="{Binding ClearRecentOperationsCommand}" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" />
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+    </Window.Resources>
+
+    <!-- Outer Rounded Window Border with Subtle Shadow -->
+    <Border Background="{StaticResource ContentBgBrush}"
+            BorderBrush="{StaticResource CardBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="10">
+        <!-- Main Window Root Layout: TitleBar + Content Area -->
+        <Grid Background="{StaticResource ContentBgBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Custom Dark WindowChrome Title Bar (replaces OS white bar) -->
+            <Border Grid.Row="0" Background="#222222" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,0,1" CornerRadius="10,10,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Title / Icon -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <Image Source="Assets/app.ico" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="Green Lock" FontSize="12" FontWeight="Bold" Foreground="{StaticResource PrimaryGreenBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Center Drag Area (Handled automatically by WindowChrome) -->
+                    <TextBlock Grid.Column="1" Text="" />
+
+                    <!-- Right Window Control Buttons -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Style="{StaticResource TitleBarBtn}" Content="&#x2014;" Click="OnMinimizeClick" ToolTip="Minimize" />
+                        <Button Style="{StaticResource TitleBarBtn}" Content="&#x25A2;" Click="OnMaximizeClick" ToolTip="Maximize / Restore" />
+                        <Button Style="{StaticResource TitleBarCloseBtn}" Content="&#x2715;" Click="OnCloseClick" ToolTip="Close" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Body: Sidebar + Dynamic Content -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Navigation Sidebar -->
+                <Border Grid.Column="0" Background="{StaticResource BgDarkBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,0,1,0" CornerRadius="0,0,0,10">
+                    <DockPanel>
+                        <!-- Sidebar Footer (Version info at bottom) -->
+                        <Border DockPanel.Dock="Bottom" Padding="14,14" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,1,0,0">
+                            <TextBlock Text="v1.0 (LTS)" FontSize="11" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" />
+                        </Border>
+
+                        <!-- Navigation Buttons -->
+                        <StackPanel Margin="8,10">
+                            <Button Content="🏠   Dashboard" Style="{StaticResource NavBtn}" Command="{Binding NavigateCommand}" CommandParameter="Home" Margin="0,0,0,2" />
+                            <Button Content="🔒   Encrypt" Style="{StaticResource NavBtn}" Command="{Binding NavigateCommand}" CommandParameter="Encrypt" Margin="0,0,0,2" />
+                            <Button Content="🔓   Decrypt" Style="{StaticResource NavBtn}" Command="{Binding NavigateCommand}" CommandParameter="Decrypt" Margin="0,0,0,2" />
+                            <Button Content="⚙   Settings" Style="{StaticResource NavBtn}" Command="{Binding NavigateCommand}" CommandParameter="Settings" Margin="0,0,0,2" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Dynamic Content Area -->
+                <ContentControl Grid.Column="1" Content="{Binding CurrentView}" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
