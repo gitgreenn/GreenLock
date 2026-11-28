@@ -6,11 +6,13 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest</AnalysisLevel>
     <LangVersion>12.0</LangVersion>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
-    <Company>Green Lock</Company>
-    <Product>Green Lock Encryption Suite</Product>
-    <Copyright>Copyright © 2026</Copyright>
+    <Version>2.4.0</Version>
+    <AssemblyVersion>2.4.0.0</AssemblyVersion>
+    <FileVersion>2.4.0.0</FileVersion>
+    <Company>Green Lock Security</Company>
+    <Authors>Sabuj Biswas</Authors>
+    <Product>Green Lock Security Suite</Product>
+    <Copyright>Copyright © 2026 Green Lock Security. All rights reserved.</Copyright>
+    <Description>Military-Grade File and Folder Encryption Suite for Windows</Description>
   </PropertyGroup>
 </Project>
