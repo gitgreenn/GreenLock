@@ -16,7 +16,7 @@ Write-Host " High-Performance Military-Grade Encryption Suite (.NET 8 LTS)" -For
 Write-Host ""
 
 # Determine target repository or direct download URL
-$RepoUser = "YOUR_USERNAME"  # Replace with your GitHub username
+$RepoUser = "gitgreenn"  # Target GitHub repository
 $RepoName = "GreenLock"
 
 $ReleaseApiUrl = "https://api.github.com/repos/$RepoUser/$RepoName/releases/latest"

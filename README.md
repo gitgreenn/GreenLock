@@ -10,7 +10,7 @@ Military-grade in-place file and folder encryption suite for Windows built with 
 Open Windows PowerShell or Windows Terminal and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_USERNAME/GreenLock/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/gitgreenn/GreenLock/main/install.ps1 | iex
 ```
 *This automatically downloads the latest release, installs the GUI app, sets up the `gl` command globally, and integrates right-click context menus.*
 
@@ -19,7 +19,7 @@ irm https://raw.githubusercontent.com/YOUR_USERNAME/GreenLock/main/install.ps1 |
 ### Option 2: One-Click Installer (Recommended for GUI Users)
 Download the standalone setup wizard:
 
-👉 **[Download GreenLockSetup.exe (Latest Release)](https://github.com/YOUR_USERNAME/GreenLock/releases/latest/download/GreenLockSetup.exe)**
+👉 **[Download GreenLockSetup.exe (Latest Release)](https://github.com/gitgreenn/GreenLock/releases/latest/download/GreenLockSetup.exe)**
 
 1. Double-click **`GreenLockSetup.exe`**.
 2. Click **Install Now**.
