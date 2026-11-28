@@ -29,7 +29,14 @@ static class Program
             {
                 InstallEngine.ExecuteInstallAsync((_, _) => { }, launchWhenDone: false).GetAwaiter().GetResult();
             }
-            catch { }
+            catch (Exception ex)
+            {
+                try
+                {
+                    File.WriteAllText(Path.Combine(Path.GetTempPath(), "greenlock_install_error.log"), ex.ToString());
+                }
+                catch { }
+            }
             return;
         }
 

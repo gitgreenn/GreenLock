@@ -10,6 +10,7 @@
     <Description>Green Lock Security Suite Single-File Installer</Description>
     <ApplicationIcon>..\GreenLock.UI\Assets\app.ico</ApplicationIcon>
     <AssemblyName>GreenLockSetup</AssemblyName>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <ItemGroup>

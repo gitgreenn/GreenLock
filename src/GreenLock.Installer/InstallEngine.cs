@@ -88,13 +88,14 @@ public static class InstallEngine
                 string glExe = Path.Combine(targetDir, "gl.exe");
                 string glkExe = Path.Combine(targetDir, "glk.exe");
 
-                string psScript = $"$prof=$PROFILE; if ($prof) {{ " +
-                                  $"$d=Split-Path $prof; if (!(Test-Path $d)){{New-Item -ItemType Directory -Path $d -Force|Out-Null}}; " +
-                                  $"$cmd='if (Test-Path Alias:gl){{Remove-Item Alias:gl -Force -ErrorAction SilentlyContinue}}; " +
-                                  $"Set-Alias -Name gl -Value \"{glExe}\" -Option AllScope -Force -ErrorAction SilentlyContinue; " +
-                                  $"Set-Alias -Name glk -Value \"{glkExe}\" -Option AllScope -Force -ErrorAction SilentlyContinue'; " +
-                                  $"if(Test-Path $prof){{$t=Get-Content $prof -Raw; if($t -notmatch 'Set-Alias -Name gl'){{Add-Content -Path $prof -Value ('`n# Green Lock CLI Integration`n'+$cmd)}}}} " +
-                                  $"else {{Set-Content -Path $prof -Value ('# Green Lock CLI Integration`n'+$cmd)}} }}";
+                string psScript = "$prof=$PROFILE; if ($prof) { " +
+                                  "$d=Split-Path $prof; if (!(Test-Path $d)){New-Item -ItemType Directory -Path $d -Force|Out-Null}; " +
+                                  "$cmd=[System.Environment]::NewLine + '# Green Lock CLI Integration' + [System.Environment]::NewLine + " +
+                                  "'if (Test-Path Alias:gl){Remove-Item Alias:gl -Force -ErrorAction SilentlyContinue}; ' + " +
+                                  "'Set-Alias -Name gl -Value \"'" + glExe + "'\" -Option AllScope -Force -ErrorAction SilentlyContinue; ' + " +
+                                  "'Set-Alias -Name glk -Value \"'" + glkExe + "'\" -Option AllScope -Force -ErrorAction SilentlyContinue;'; " +
+                                  "if (Test-Path $prof) { $t = Get-Content $prof -Raw; if ($t -notmatch 'Set-Alias -Name gl') { Add-Content -Path $prof -Value $cmd } } " +
+                                  "else { Set-Content -Path $prof -Value $cmd } }";
 
                 var psi = new ProcessStartInfo("powershell", $"-NoProfile -ExecutionPolicy Bypass -Command \"{psScript}\"")
                 {
